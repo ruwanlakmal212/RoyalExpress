@@ -30,10 +30,13 @@ jobs:
           ROOT=$(find project -type f -name settings.gradle -print -quit)
           if [ -z "$ROOT" ]; then
             echo "settings.gradle not found"
-            find project -maxdepth 4 -type f
             exit 1
           fi
           echo "dir=$(dirname "$ROOT")" >> "$GITHUB_OUTPUT"
+
+      - name: Fix Java version setting
+        run: |
+          sed -i 's/JavaVersion.VERSION_8/JavaVersion.VERSION_1_8/g' "${{ steps.locate.outputs.dir }}/app/build.gradle"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -48,5 +51,3 @@ jobs:
         with:
           name: Royal-Express-APK
           path: project/**/app/build/outputs/apk/debug/app-debug.apk
-
-        
