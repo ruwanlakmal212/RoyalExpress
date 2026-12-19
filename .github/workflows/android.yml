@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'RoyalExpressProject.zip'
+      - 'RoyalExpress_All_In_One.zip'
       - '.github/workflows/android.yml'
 
 jobs:
@@ -22,9 +22,10 @@ jobs:
           java-version: '17'
 
       - name: Extract project
-        run: unzip -q RoyalExpressProject.zip -d project
+        run: unzip -q RoyalExpress_All_In_One.zip -d project
 
       - name: Find Android project
+        
         id: locate
         run: |
           ROOT=$(find project -type f -name settings.gradle -print -quit)
